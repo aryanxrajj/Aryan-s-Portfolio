@@ -1,0 +1,246 @@
+/* ============================================================
+   ANIMATIONS — ARYAN RAJ PORTFOLIO
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes loader-fill {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  90%  { width: 95%; }
+  100% { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.7; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0);  }
+  50%       { transform: translateX(-50%) translateY(-8px); }
+}
+
+@keyframes scroll-wheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes avatar-ring-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.15); }
+  50%       { box-shadow: 0 0 40px rgba(99, 102, 241, 0.4); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(30px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slide-in-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-scale {
+  from { transform: scale(0.94); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nav-appear {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ---------- Hero Fade-up chain ---------- */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: slide-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal:nth-child(2) { transition-delay: 0.08s; }
+.reveal:nth-child(3) { transition-delay: 0.16s; }
+.reveal:nth-child(4) { transition-delay: 0.24s; }
+.reveal:nth-child(5) { transition-delay: 0.32s; }
+.reveal:nth-child(6) { transition-delay: 0.40s; }
+
+/* Stagger for grid children */
+.projects-grid .reveal:nth-child(1) { transition-delay: 0.0s; }
+.projects-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.projects-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+.achievements-grid .reveal:nth-child(1) { transition-delay: 0.0s; }
+.achievements-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.achievements-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+.achievements-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+.skills-categories .skill-category:nth-child(1) { transition-delay: 0.0s; }
+.skills-categories .skill-category:nth-child(2) { transition-delay: 0.1s; }
+.skills-categories .skill-category:nth-child(3) { transition-delay: 0.15s; }
+.skills-categories .skill-category:nth-child(4) { transition-delay: 0.2s; }
+.skills-categories .skill-category:nth-child(5) { transition-delay: 0.25s; }
+
+/* ---------- Avatar Ring Animation ---------- */
+.avatar-ring {
+  position: relative;
+  background: var(--gradient-primary);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ---------- Navigation Link Underline Effect ---------- */
+.nav-link { position: relative; }
+
+/* ---------- Button Ripple ---------- */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+/* ---------- Skill bar animation trigger ---------- */
+.skill-bar.animated {
+  /* width is set by JS — just ensure the transition is active */
+}
+
+/* ---------- Gradient animated background text ---------- */
+.gradient-text {
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* ---------- Hero Content Entrance ---------- */
+.hero-content { animation: fade-scale 0.6s ease both; }
+
+/* ---------- Glow pulse on featured card ---------- */
+.project-card.featured { animation: glow-pulse 4s ease-in-out infinite; }
+.project-card.featured:hover { animation: none; }
+
+/* ---------- Smooth active nav highlight ---------- */
+.nav-link.active {
+  color: var(--text-primary);
+}
+.nav-link.active::after { width: 100%; }
+
+/* ---------- Theme toggle spin ---------- */
+.theme-toggle:active { transform: scale(0.9) rotate(20deg); }
+
+/* ---------- Contact channel hover underline bar ---------- */
+.contact-channel {
+  position: relative;
+  overflow: hidden;
+}
+.contact-channel::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gradient-primary);
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 0 3px 3px 0;
+}
+.contact-channel:hover::before { transform: scaleY(1); }
+
+/* ---------- Section tag blink cursor ---------- */
+.section-tag::after {
+  content: '_';
+  animation: blink 1.2s step-end infinite;
+  color: var(--color-primary);
+  margin-left: 2px;
+}
+
+/* ---------- Scroll progress bar ---------- */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ---------- Toast notification ---------- */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px 22px;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 9999;
+  box-shadow: var(--shadow-card);
+  animation: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  max-width: 320px;
+}
+.toast.hide {
+  animation: slide-in-right 0.3s cubic-bezier(0.4, 0, 0.2, 1) reverse forwards;
+}
+
+/* ---------- Mobile Nav Slide ---------- */
+@media (max-width: 768px) {
+  .nav-links {
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+  }
+  .nav-links.open {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .animate-fade-up { opacity: 1; transform: none; }
+}
